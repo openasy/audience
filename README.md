@@ -211,6 +211,8 @@ with your backups.
 | `AUDIENCE_CONFIG` | `/config/audience.yaml` | The file |
 | the file's `token` names | | Each linked product's API token, such as `AUDIENCE_ANALYTICS_TOKEN` |
 | `OPENASY_PRODUCTS` | | The install's other products, for the product switcher and for sources without a `url` |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `AUDIENCE_SECRETS_KEY_FILE` | `/run/secrets/openasy-kek` | 32-byte key-encryption key |
 | `AUDIENCE_DB` | `/data/audience.db` | SQLite file (WAL), on the `/data` volume |
 | `AUDIENCE_METRICS_PORT` | | Serve `/metrics` on this port only (ADR 0026) |

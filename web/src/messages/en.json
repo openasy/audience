@@ -10,6 +10,8 @@
     "members": "Members",
     "signIn": "Sign-in",
     "apiTokens": "API tokens",
+    "auditLog": "Audit log",
+    "backups": "Backups",
     "account": "Account"
   },
   "common": {
@@ -379,7 +381,11 @@
     "signin": "Sign-in",
     "signinDetail": "Identity providers people sign in with.",
     "tokens": "API tokens",
-    "tokensDetail": "For the products and scripts that send events or read segments. One role each, always an expiry."
+    "tokensDetail": "For the products and scripts that send events or read segments. One role each, always an expiry.",
+    "audit-log": "Audit log",
+    "audit-logDetail": "Who did what, and what was refused.",
+    "backups": "Backups",
+    "backupsDetail": "Copies of this product's database, and how to restore one."
   },
   "setup": {
     "title": "Set up Audience",

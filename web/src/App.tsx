@@ -26,9 +26,37 @@ import {
   type Column,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
-import { FileDown, FileUp, Filter, KeyRound, LayoutDashboard, LogIn, LogOut, Plug, Plus, Settings, Trash2, UserRound, Users, UserX } from "lucide-react";
+import {
+  DatabaseBackup,
+  FileDown,
+  FileUp,
+  Filter,
+  KeyRound,
+  LayoutDashboard,
+  LogIn,
+  LogOut,
+  Plug,
+  Plus,
+  ScrollText,
+  Settings,
+  Trash2,
+  UserRound,
+  Users,
+  UserX,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Config, ConsentOfPerson, Person, PersonDetail, ProductLink, Summary, TimelineEvent } from "./api.ts";
 import { SOURCES } from "./api.ts";
@@ -38,7 +66,22 @@ import { ImportsPage, IntegrationsPage, RequestsPage, SettingsPage as FileSettin
 import { search } from "./search.ts";
 import { SegmentsPage } from "./segments.tsx";
 
-const PAGES = ["people", "segments", "imports", "requests", "integrations", "settings", "setup", "account", "members", "signin", "tokens", "about"] as const;
+const PAGES = [
+  "people",
+  "segments",
+  "imports",
+  "requests",
+  "integrations",
+  "settings",
+  "setup",
+  "account",
+  "members",
+  "signin",
+  "tokens",
+  "audit-log",
+  "backups",
+  "about",
+] as const;
 type Page = "overview" | (typeof PAGES)[number];
 type Route = { page: Page; id?: string };
 /** The first path segments that are pages of this UI, for followLinks. */
@@ -551,7 +594,7 @@ function PeoplePage({ call, config, selected }: { call: Call; config?: Config; s
 // ---------------------------------------------------------------- Shell
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("settings.adminsOnly")}>{t("settings.askAnAdmin")}</EmptyState>;
@@ -568,7 +611,19 @@ function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -621,6 +676,8 @@ function Product() {
           { id: "members", label: msg("nav.members"), icon: Users },
           { id: "signin", label: msg("nav.signIn"), icon: LogIn },
           { id: "tokens", label: msg("nav.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: msg("nav.auditLog"), icon: ScrollText },
+          { id: "backups", label: msg("nav.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: msg("nav.account"), icon: UserRound },
@@ -664,7 +721,12 @@ function Product() {
         <IntegrationsPage call={call} config={config} onChange={reload} />
       ) : route.page === "settings" ? (
         <FileSettings config={config} />
-      ) : route.page === "account" || route.page === "members" || route.page === "signin" || route.page === "tokens" ? (
+      ) : route.page === "account" ||
+        route.page === "members" ||
+        route.page === "signin" ||
+        route.page === "tokens" ||
+        route.page === "audit-log" ||
+        route.page === "backups" ? (
         <AuthSettingsPage page={route.page} />
       ) : (
         <SetupPage config={config} />

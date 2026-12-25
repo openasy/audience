@@ -10,6 +10,8 @@
     "members": "Üyeler",
     "signIn": "Oturum açma",
     "apiTokens": "API anahtarları",
+    "auditLog": "Denetim kaydı",
+    "backups": "Yedekler",
     "account": "Hesap"
   },
   "common": {
@@ -379,7 +381,11 @@
     "signin": "Oturum açma",
     "signinDetail": "Kişilerin oturum açtığı kimlik sağlayıcılar.",
     "tokens": "API anahtarları",
-    "tokensDetail": "Olay gönderen ya da segment okuyan ürünler ve betikler için. Her birinin tek rolü ve her zaman bir son tarihi vardır."
+    "tokensDetail": "Olay gönderen ya da segment okuyan ürünler ve betikler için. Her birinin tek rolü ve her zaman bir son tarihi vardır.",
+    "audit-log": "Denetim kaydı",
+    "audit-logDetail": "Kim ne yaptı ve ne reddedildi.",
+    "backups": "Yedekler",
+    "backupsDetail": "Bu ürünün veritabanı kopyaları ve geri yükleme."
   },
   "setup": {
     "title": "Audience'ı kurun",
